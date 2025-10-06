@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذ أحمد مبروك بدرة - تعليم الإنجليزية للإعدادية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --whatsapp: #25D366;
+            --warning: #f39c12;
+            --purple: #8e44ad;
+            --teal: #16a085;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #c0392b);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(231, 76, 60, 0.8)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: -30px;
+            position: relative;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 800px;
+        }
+        
+        /* Grades Navigation */
+        .grades-nav {
+            background: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .grades-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .grade-tab {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .grade-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            padding: 60px 0;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* Materials Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .material-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .material-header {
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .material-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .material-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .material-body {
+            padding: 25px;
+        }
+        
+        .material-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .material-features li {
+            margin-bottom: 10px;
+            padding-right: 25px;
+            position: relative;
+        }
+        
+        .material-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Exams Section */
+        .exams-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .exams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .exam-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .exam-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .exam-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Teacher Section */
+        .teacher-section {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .teacher-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .teacher-info {
+            flex: 1;
+        }
+        
+        .teacher-avatar {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .teacher-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .teacher-bio {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .teacher-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Reviews Section */
+        .reviews-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--warning);
+            transition: all 0.3s ease;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .review-rating {
+            color: var(--warning);
+            margin-top: 5px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--success), #219653);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .price-box {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 1.5rem;
+        }
+        
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .offer-timer {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp);
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-whatsapp 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Contact Floating Button */
+        .contact-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 100px;
+            right: 25px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-contact 2s infinite;
+        }
+        
+        .contact-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.6);
+        }
+        
+        @keyframes pulse-contact {
+            0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(39, 174, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .grades-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .grade-tab {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .teacher-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .teacher-avatar {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .teacher-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float, .contact-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .contact-float {
+                bottom: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-img">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>الأستاذ أحمد مبروك بدرة</h1>
+                        <p>المرحلة الإعدادية - اللغة الإنجليزية</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active">الرئيسية</a></li>
+                        <li><a href="#first-grade">أولى إعدادي</a></li>
+                        <li><a href="#second-grade">ثانية إعدادي</a></li>
+                        <li><a href="#third-grade">ثالثة إعدادي</a></li>
+                        <li><a href="#teacher">عن الأستاذ</a></li>
+                        <li><a href="#reviews">آراء الطلاب</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="https://wa.me/201002471714?text=مرحباً، أريد الاستفسار عن منصة اللغة الإنجليزية" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>الطريق إلى التفوق في الإنجليزية يبدأ من هنا</h2>
+                <p>انضم إلى آلاف الطلاب الذين حققوا أعلى الدرجات في اللغة الإنجليزية بمنهجية الأستاذ أحمد مبروك بدرة</p>
+                
+                <div class="hero-badges">
+                    <div class="badge">📚 شرح منهج الإعدادية</div>
+                    <div class="badge">🎯 مراجعات نهائية مكثفة</div>
+                    <div class="badge">📝 بنك أسئلة متوقع</div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/201002471714?text=أريد الاشتراك في منصة اللغة الإنجليزية للمرحلة الإعدادية" class="btn btn-success" target="_blank">
+                        <i class="fas fa-user-plus"></i> اشترك الآن
+                    </a>
+                    <a href="#first-grade" class="btn btn-outline">ابدأ التعلم الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Grades Navigation -->
+        <div class="grades-nav">
+            <div class="container">
+                <div class="grades-tabs">
+                    <div class="grade-tab active" data-grade="first">الصف الأول الإعدادي</div>
+                    <div class="grade-tab" data-grade="second">الصف الثاني الإعدادي</div>
+                    <div class="grade-tab" data-grade="third">الصف الثالث الإعدادي</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- First Grade Content -->
+        <section id="first-grade" class="content-section active">
+            <div class="container">
+                <div class="section-title">
+                    <h2>الصف الأول الإعدادي</h2>
+                    <p>كل ما تحتاجه لتفوق في مادة الإنجليزية للصف الأول الإعدادي</p>
+                </div>
+
+                <!-- Materials Section -->
+                <div class="materials-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">المذكرات والمواد التعليمية</h3>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📖</div>
+                                <h3>المنهج كامل</h3>
+                                <p>شرح مفصل لكل الوحدات</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح القواعد الأساسية</li>
+                                    <li>مفردات كل وحدة</li>
+                                    <li>نصوص القراءة والاستماع</li>
+                                    <li>تمارين تفاعلية</li>
+                                    <li>مراجعة شاملة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على منهج الصف الأول الإعدادي كامل" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📝</div>
+                                <h3>المراجعة النهائية</h3>
+                                <p>ملخص سريع قبل الامتحان</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>ملخص القواعد في 10 صفحات</li>
+                                    <li>أهم الكلمات والمفردات</li>
+                                    <li>نماذج إجابات</li>
+                                    <li>نصائح الامتحان</li>
+                                    <li>أسئلة متوقعة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على مراجعة الصف الأول الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">🎬</div>
+                                <h3>فيديوهات الشرح</h3>
+                                <p>شرح مرئي للمنهج</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح كل وحدة في فيديو</li>
+                                    <li>نطق صحيح للكلمات</li>
+                                    <li>تمارين عملية</li>
+                                    <li>مراجعة عبر البث المباشر</li>
+                                    <li>إجابات على الأسئلة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الاشتراك في فيديوهات الصف الأول الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Section -->
+                <div class="exams-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">نماذج الامتحانات</h3>
+                    <div class="exams-grid">
+                        <div class="exam-card">
+                            <h3>امتحان منتصف العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 4 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على نصف المنهج الأول مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الأول الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>امتحان نهاية العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 6 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على المنهج كامل مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الأول الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>بنك الأسئلة</h3>
+                            <div class="exam-meta">
+                                <span>❓ 200 سؤال</span>
+                                <span>📚 جميع الوحدات</span>
+                            </div>
+                            <p>مجموعة شاملة من الأسئلة على كل أجزاء المنهج</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على بنك أسئلة الصف الأول الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second Grade Content -->
+        <section id="second-grade" class="content-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>الصف الثاني الإعدادي</h2>
+                    <p>كل ما تحتاجه لتفوق في مادة الإنجليزية للصف الثاني الإعدادي</p>
+                </div>
+
+                <!-- Materials Section -->
+                <div class="materials-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">المذكرات والمواد التعليمية</h3>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📖</div>
+                                <h3>المنهج كامل</h3>
+                                <p>شرح مفصل لكل الوحدات</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح القواعد المتقدمة</li>
+                                    <li>مفردات كل وحدة</li>
+                                    <li>نصوص القراءة والاستماع</li>
+                                    <li>تمارين تفاعلية</li>
+                                    <li>مراجعة شاملة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على منهج الصف الثاني الإعدادي كامل" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📝</div>
+                                <h3>المراجعة النهائية</h3>
+                                <p>ملخص سريع قبل الامتحان</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>ملخص القواعد في 12 صفحة</li>
+                                    <li>أهم الكلمات والمفردات</li>
+                                    <li>نماذج إجابات</li>
+                                    <li>نصائح الامتحان</li>
+                                    <li>أسئلة متوقعة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على مراجعة الصف الثاني الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">🎬</div>
+                                <h3>فيديوهات الشرح</h3>
+                                <p>شرح مرئي للمنهج</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح كل وحدة في فيديو</li>
+                                    <li>نطق صحيح للكلمات</li>
+                                    <li>تمارين عملية</li>
+                                    <li>مراجعة عبر البث المباشر</li>
+                                    <li>إجابات على الأسئلة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الاشتراك في فيديوهات الصف الثاني الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Section -->
+                <div class="exams-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">نماذج الامتحانات</h3>
+                    <div class="exams-grid">
+                        <div class="exam-card">
+                            <h3>امتحان منتصف العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 4 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على نصف المنهج الأول مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الثاني الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>امتحان نهاية العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 6 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على المنهج كامل مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الثاني الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>بنك الأسئلة</h3>
+                            <div class="exam-meta">
+                                <span>❓ 250 سؤال</span>
+                                <span>📚 جميع الوحدات</span>
+                            </div>
+                            <p>مجموعة شاملة من الأسئلة على كل أجزاء المنهج</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على بنك أسئلة الصف الثاني الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Third Grade Content -->
+        <section id="third-grade" class="content-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>الصف الثالث الإعدادي</h2>
+                    <p>كل ما تحتاجه لتفوق في مادة الإنجليزية للصف الثالث الإعدادي</p>
+                </div>
+
+                <!-- Materials Section -->
+                <div class="materials-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">المذكرات والمواد التعليمية</h3>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📖</div>
+                                <h3>المنهج كامل</h3>
+                                <p>شرح مفصل لكل الوحدات</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح القواعد المتقدمة</li>
+                                    <li>مفردات كل وحدة</li>
+                                    <li>نصوص القراءة والاستماع</li>
+                                    <li>تمارين تفاعلية</li>
+                                    <li>مراجعة شاملة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على منهج الصف الثالث الإعدادي كامل" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">📝</div>
+                                <h3>المراجعة النهائية</h3>
+                                <p>ملخص سريع قبل الامتحان</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>ملخص القواعد في 15 صفحة</li>
+                                    <li>أهم الكلمات والمفردات</li>
+                                    <li>نماذج إجابات</li>
+                                    <li>نصائح الامتحان</li>
+                                    <li>أسئلة متوقعة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الحصول على مراجعة الصف الثالث الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-header">
+                                <div class="material-icon">🎬</div>
+                                <h3>فيديوهات الشرح</h3>
+                                <p>شرح مرئي للمنهج</p>
+                            </div>
+                            <div class="material-body">
+                                <ul class="material-features">
+                                    <li>شرح كل وحدة في فيديو</li>
+                                    <li>نطق صحيح للكلمات</li>
+                                    <li>تمارين عملية</li>
+                                    <li>مراجعة عبر البث المباشر</li>
+                                    <li>إجابات على الأسئلة</li>
+                                </ul>
+                                <a href="https://wa.me/201002471714?text=أريد الاشتراك في فيديوهات الصف الثالث الإعدادي" class="btn btn-success" style="width: 100%;" target="_blank">
+                                    <i class="fas fa-user-plus"></i> اشترك الآن
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Section -->
+                <div class="exams-section">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">نماذج الامتحانات</h3>
+                    <div class="exams-grid">
+                        <div class="exam-card">
+                            <h3>امتحان منتصف العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 4 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على نصف المنهج الأول مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الثالث الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>امتحان نهاية العام</h3>
+                            <div class="exam-meta">
+                                <span>⏱ 2 ساعة</span>
+                                <span>📄 6 صفحات</span>
+                            </div>
+                            <p>امتحان شامل على المنهج كامل مع نموذج الإجابة</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على امتحانات الصف الثالث الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <h3>بنك الأسئلة</h3>
+                            <div class="exam-meta">
+                                <span>❓ 300 سؤال</span>
+                                <span>📚 جميع الوحدات</span>
+                            </div>
+                            <p>مجموعة شاملة من الأسئلة على كل أجزاء المنهج</p>
+                            <a href="https://wa.me/201002471714?text=أريد الحصول على بنك أسئلة الصف الثالث الإعدادي" class="btn btn-success" style="margin-top: 15px;" target="_blank">
+                                <i class="fas fa-user-plus"></i> اشترك الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Section -->
+        <section class="teacher-section" id="teacher">
+            <div class="container">
+                <div class="teacher-content">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="teacher-info">
+                        <h2>الأستاذ أحمد مبروك بدرة</h2>
+                        <p class="teacher-bio">
+                            معلم اللغة الإنجليزية للمرحلة الإعدادية بخبرة تزيد عن 20 عاماً في تدريس المناهج المصرية. 
+                            متخصص في تبسيط اللغة الإنجليزية وجعلها سهلة وممتعة للطلاب. 
+                            حاصل على عدة شهادات في طرق التدريس الحديثة وتكنولوجيا التعليم.
+                        </p>
+                        
+                        <div class="teacher-stats">
+                            <div class="stat">
+                                <span class="stat-number">20+</span>
+                                <span class="stat-label">سنة خبرة</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">10000+</span>
+                                <span class="stat-label">طالب</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">نسبة النجاح</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">مادة تعليمية</span>
+                            </div>
+                        </div>
+                        
+                        <a href="https://wa.me/201002471714?text=أريد الاستفسار عن الدروس مع الأستاذ أحمد" class="btn btn-success" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل مع الأستاذ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-title">
+                    <h2>آراء الطلاب</h2>
+                    <p>انطباعات الطلاب عن منهجية الأستاذ أحمد مبروك بدرة</p>
+                </div>
+                
+                <div class="reviews-container">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "المنهجية رائعة! كنت أعاني من الإنجليزية والآن أصبحت من أفضل المواد عندي. الشرح سهل وبسيط والأستاذ دائمًا متاح للإجابة على الأسئلة."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">م</div>
+                            <div class="author-info">
+                                <h4>محمد أحمد</h4>
+                                <p>طالب بالصف الثالث الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "المراجعات النهائية أنقذتني في الامتحان! كل الأسئلة التي جاءت في الامتحان كنت قد تدربت عليها في المنصة. شكرًا للأستاذ أحمد على المجهود الرائع."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">س</div>
+                            <div class="author-info">
+                                <h4>سارة محمود</h4>
+                                <p>طالبة بالصف الثاني الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "فيديوهات الشرح واضحة ومفيدة جدًا. أحب الطريقة التي يشرح بها الأستاذ القواعد المعقدة ويبسطها. أصبحت أفهم الإنجليزية بشكل أفضل بكثير."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">ي</div>
+                            <div class="author-info">
+                                <h4>ياسمين كمال</h4>
+                                <p>طالبة بالصف الأول الإعدادي</p>
+                                <div class="review-rating">★★★★☆</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 4 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "بنك الأسئلة ساعدني كثيرًا في التدريب على جميع أنواع الأسئلة. الامتحان كان سهلاً لأن كل الأسئلة كانت مألوفة بالنسبة لي بعد التدريب الكافي."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">أ</div>
+                            <div class="author-info">
+                                <h4>أحمد حسين</h4>
+                                <p>طالب بالصف الثالث الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 5 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "الأستاذ أحمد ليس معلم عادي، إنه صديق للطلاب. دائمًا يشجعنا ويدعمنا. طريقة شرحه تجعل الإنجليزية ليست مادة صعبة إطلاقًا."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">ف</div>
+                            <div class="author-info">
+                                <h4>فاطمة عمر</h4>
+                                <p>طالبة بالصف الثاني الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 6 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "المذكرات منظمة جدًا وسهلة الفهم. كل وحدة مرفق معها تمارين تطبيقية تساعد على تثبيت المعلومات. أنصح كل الطلاب بالاشتراك في المنصة."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">ع</div>
+                            <div class="author-info">
+                                <h4>عمر خالد</h4>
+                                <p>طالب بالصف الأول الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 7 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "من أفضل القرارات التي اتخذتها في حياتي الدراسية هو الاشتراك في منصة الأستاذ أحمد. مستواي في الإنجليزية تحسن من 60% إلى 95% في فصل واحد فقط!"
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">ن</div>
+                            <div class="author-info">
+                                <h4>نوران سعيد</h4>
+                                <p>طالبة بالصف الثالث الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 8 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "الدروس المباشرة مع الأستاذ مفيدة جدًا. يمكننا طرح الأسئلة مباشرة والحصول على إجابات فورية. أشعر أن هناك متابعة حقيقية لكل طالب."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">م</div>
+                            <div class="author-info">
+                                <h4>مريم وائل</h4>
+                                <p>طالبة بالصف الثاني الإعدادي</p>
+                                <div class="review-rating">★★★★☆</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 9 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "التمارين التفاعلية والاختبارات القصيرة ساعدتني على معرفة نقاط ضعفي والعمل عليها. الآن أشعر بثقة كبيرة في مادة الإنجليزية."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">خ</div>
+                            <div class="author-info">
+                                <h4>خالد عمرو</h4>
+                                <p>طالب بالصف الأول الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 10 -->
+                    <div class="review-card">
+                        <div class="review-text">
+                            "لم أكن أتخيل أن الإنجليزية يمكن أن تكون بهذه السهولة! الأستاذ أحمد لديه موهبة حقيقية في الشرح والتوصيل. شكرًا على كل شيء."
+                        </div>
+                        <div class="review-author">
+                            <div class="author-avatar">ه</div>
+                            <div class="author-info">
+                                <h4>هدير رامي</h4>
+                                <p>طالبة بالصف الثالث الإعدادي</p>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>انضم إلى آلاف الطلاب المتفوقين</h2>
+                    <p>ابدأ رحلتك towards التفوق في اللغة الإنجليزية اليوم</p>
+                    
+                    <div class="price-box">
+                        <div class="original-price">500 جنيه</div>
+                        <div class="current-price">299 جنيه فقط</div>
+                        <p>اشترك الآن واحصل على خصم 40%</p>
+                    </div>
+                    
+                    <div class="offer-timer">
+                        ⏰ العرض ساري لمدة 3 أيام فقط
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/201002471714?text=أريد الاشتراك في المنصة والحصول على الخصم" class="btn btn-success" target="_blank">
+                            <i class="fas fa-user-plus"></i> اشترك الآن
+                        </a>
+                        <a href="https://wa.me/201002471714?text=أريد الاستفسار عن المنصة والاشتراك" class="btn btn-outline" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل للاستفسار
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>منصة الأستاذ أحمد مبروك بدرة</h3>
+                    <p>أفضل منصة لتعليم اللغة الإنجليزية لطلاب المرحلة الإعدادية في مصر. نقدم منهجاً متكاملاً يواكب أحدث طرق التعليم.</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/201002471714" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#first-grade">الصف الأول الإعدادي</a></li>
+                        <li><a href="#second-grade">الصف الثاني الإعدادي</a></li>
+                        <li><a href="#third-grade">الصف الثالث الإعدادي</a></li>
+                        <li><a href="#teacher">عن الأستاذ</a></li>
+                        <li><a href="#reviews">آراء الطلاب</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fab fa-whatsapp"></i> 01002471714</li>
+                        <li><i class="fas fa-phone"></i> 01002471714</li>
+                        <li><i class="fas fa-envelope"></i> info@mrbadra.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 منصة الأستاذ أحمد مبروك بدرة لتعليم اللغة الإنجليزية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/201002471714?text=مرحباً، أريد الاستفسار عن منصة اللغة الإنجليزية" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Contact Floating Button -->
+    <a href="tel:01002471714" class="contact-float">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <script>
+        // تفعيل التنقل بين الأقسام
+        document.addEventListener('DOMContentLoaded', function() {
+            const gradeTabs = document.querySelectorAll('.grade-tab');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            gradeTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // إزالة النشاط من جميع الأزرار والأقسام
+                    gradeTabs.forEach(t => t.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المختار
+                    tab.classList.add('active');
+                    
+                    // إظهار القسم المختار
+                    const grade = tab.getAttribute('data-grade');
+                    document.getElementById(`${grade}-grade`).classList.add('active');
+                });
+            });
+            
+            // التنقل السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
